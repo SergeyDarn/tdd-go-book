@@ -1,0 +1,50 @@
+package main
+
+import (
+	"testing"
+)
+
+func TestGetGreeting(t *testing.T) {
+	t.Run("saying hello to a person", func(t *testing.T) {
+		got := GetGreeting("Jean", "")
+		want := "Hello, Jean!"
+
+		assertCorrectMessage(t, got, want)
+	})
+
+	t.Run("saying 'Hello, World!' on empty string", func(t *testing.T) {
+		got := GetGreeting("", "")
+		want := "Hello, World!"
+
+		assertCorrectMessage(t, got, want)
+	})
+
+	t.Run("saying hello in spanish", func(t *testing.T) {
+		got := GetGreeting("Parker", "esp")
+		want := "Hola, Parker!"
+
+		assertCorrectMessage(t, got, want)
+	})
+
+	t.Run("saying hello in french", func(t *testing.T) {
+		got := GetGreeting("Fleur", "fr")
+		want := "Bonjour, Fleur!"
+
+		assertCorrectMessage(t, got, want)
+	})
+
+	t.Run("saying hello in russian", func(t *testing.T) {
+		got := GetGreeting("Sergey", "ru")
+		want := "Privet, Sergey!"
+
+		assertCorrectMessage(t, got, want)
+	})
+}
+
+func assertCorrectMessage(t testing.TB, got, want string) {
+	t.Helper()
+
+	if got != want {
+		t.Errorf("got %q want %q", got, want)
+	}
+}
