@@ -6,35 +6,35 @@ import (
 
 func TestGetGreeting(t *testing.T) {
 	t.Run("saying hello to a person", func(t *testing.T) {
-		got := GetGreeting("Jean", "")
+		got := GetGreeting("Jean", english)
 		want := "Hello, Jean!"
 
 		assertCorrectMessage(t, got, want)
 	})
 
 	t.Run("saying 'Hello, World!' on empty string", func(t *testing.T) {
-		got := GetGreeting("", "")
+		got := GetGreeting("", english)
 		want := "Hello, World!"
 
 		assertCorrectMessage(t, got, want)
 	})
 
 	t.Run("saying hello in spanish", func(t *testing.T) {
-		got := GetGreeting("Parker", "esp")
+		got := GetGreeting("Parker", spanish)
 		want := "Hola, Parker!"
 
 		assertCorrectMessage(t, got, want)
 	})
 
 	t.Run("saying hello in french", func(t *testing.T) {
-		got := GetGreeting("Fleur", "fr")
+		got := GetGreeting("Fleur", french)
 		want := "Bonjour, Fleur!"
 
 		assertCorrectMessage(t, got, want)
 	})
 
 	t.Run("saying hello in russian", func(t *testing.T) {
-		got := GetGreeting("Sergey", "ru")
+		got := GetGreeting("Sergey", russian)
 		want := "Privet, Sergey!"
 
 		assertCorrectMessage(t, got, want)
